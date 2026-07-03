@@ -1,0 +1,129 @@
+/* --- RESET DASAR BROWSER --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Mengatur latar belakang gelap gulita (Hapus body ini jika digabung ke web asli Anda) */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #030008; 
+    overflow: hidden;
+}
+
+/* Pembungkus utama komponen di titik tengah */
+.share-container {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- TOMBOL UTAMA (Pusat Lingkaran) --- */
+.share-btn-main {
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    background: #c300ff; /* Ungu Magenta Neon Solid */
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Efek pendaran cahaya neon luar */
+    box-shadow: 0 0 25px rgba(195, 0, 255, 0.7), 0 0 50px rgba(195, 0, 255, 0.4);
+    /* Transisi halus menggunakan durasi 0.5s agar putaran terlihat rapi */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    /* --- MENGHAPUS KOTAK BIRU & OUTLINE --- */
+    -webkit-tap-highlight-color: transparent; 
+    outline: none;                            
+    user-select: none;                        
+}
+
+/* --- ATURAN UTAMA IKON SVG (Anti-Double / Anti-Berbayang) --- */
+.svg-icon {
+    width: 25px;
+    height: 25px;
+    fill: none;             /* Mengunci isian agar kosong */
+    stroke: #ffbdff;        /* Warna garis tepi pink magenta cerah */
+    stroke-width: 1.6;      /* Ketebalan garis dioptimalkan agar super tajam */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Modifikasi Khusus untuk Ikon Pusat Utama */
+.main-icon {
+    stroke: #ffffff;        /* Menggunakan garis putih solid bersih */
+    stroke-width: 1.8;
+    width: 28px;
+    height: 28px;
+}
+
+/* --- DAFTAR LIST STRUKTUR MENU --- */
+.share-options {
+    position: absolute;
+    list-style: none;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.share-options li {
+    position: absolute;
+    /* Memberikan efek durasi transisi yang halus */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+    /* Kalkulasi jeda waktu berurutan (0.06 detik dikali indeks variabel --i) */
+    transition-delay: calc(0.06s * var(--i));
+    /* Posisi awal sembunyi tepat di dalam tombol utama */
+    transform: rotate(var(--angle)) translate(0px) rotate(calc(-1 * var(--angle))) scale(0);
+    opacity: 0;
+}
+
+/* --- DESAIN BULATAN MENU LUAR --- */
+.share-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 54px;
+    height: 54px;
+    background: #0f021c;       /* Latar bulatan dalam gelap pekat sesuai gambar */
+    border: 1px solid #b000e6;  /* Frame lingkaran garis tipis ungu neon */
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(195, 0, 255, 0.25);
+    transition: all 0.3s ease;
+
+    /* --- MENGHAPUS KOTAK BIRU & OUTLINE --- */
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+/* Efek Sorot (Hover) pada Ikon Luar */
+.share-link:hover {
+    border-color: #ff54ff;
+    box-shadow: 0 0 25px #c300ff;
+    transform: scale(1.08);
+}
+
+/* --- KEADAAN AKTIF (STATE SAAT DIKLIK) --- */
+
+/* Membuat tombol utama berputar penuh 360 derajat saat aktif */
+.share-container.active .share-btn-main {
+    transform: rotate(360deg);
+}
+
+/* Pemancaran melingkar sejauh 140px dari pusat secara bergiliran/bergantian */
+.share-container.active .share-options li {
+    opacity: 1;
+    transform: rotate(var(--angle)) translate(140px) rotate(calc(-1 * var(--angle))) scale(1);
+}
